@@ -1,6 +1,6 @@
 import { NotImplementedError } from '../extensions/index.js';
 
-// import { ListNode } from '../extensions/list-node.js';
+import { ListNode } from '../extensions/list-node.js';
 
 /**
  * Implement the Queue with a given interface via linked list (use ListNode extension above).
@@ -15,19 +15,40 @@ import { NotImplementedError } from '../extensions/index.js';
  */
 export default class Queue {
 
-  getUnderlyingList() {
-    throw new NotImplementedError('Not implemented');
-    // remove line with error and write your code here
+  constructor()
+  {
+    this.head = null;
+    this.tail = null;
   }
 
-  enqueue(/* value */) {
-    throw new NotImplementedError('Not implemented');
-    // remove line with error and write your code here
+  getUnderlyingList() {
+    return this.head;
+  }
+
+  enqueue(data) {
+    const node = new ListNode(data);
+    if(this.head == null)
+    {
+      this.head = node;
+      this.tail = node;
+      return;
+    }
+    if(this.tail == null)
+    {
+      this.tail = node;
+      return;
+    }
+    this.tail.next = node;
+    this.tail = node;
   }
 
   dequeue() {
-    throw new NotImplementedError('Not implemented');
-    // remove line with error and write your code here
+    if(this.head == null)
+      return undefined;
+    this.head = this.head.next;
+    if(this.head.next == null)
+      this.tail = null;
+    return this.head.value;
   }
 
 }
