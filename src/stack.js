@@ -13,18 +13,24 @@ import { NotImplementedError } from "../extensions/index.js";
  *
  */
 export default class Stack {
-  push(/* element */) {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
+
+  constructor()
+  {
+    this.stack = [];
+  }
+  
+  push(elem) {
+    this.stack.push(elem);
   }
 
-  pop() {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
+  pop() { 
+    this.stack.pop();
   }
 
-  peek() {
-    throw new NotImplementedError("Not implemented");
-    // remove line with error and write your code here
+  peek() {  //узнать значение в конце массива
+    return this.stack[this.stack.length - 1];
   }
 }
+
+    // throw new NotImplementedError("Not implemented");
+    // remove line with error and write your code here
